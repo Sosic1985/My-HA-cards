@@ -1,0 +1,44 @@
+type: horizontal-stack
+cards:
+  - type: custom:mushroom-template-card
+    entity: vas.senzor
+    primary: "{{ states(entity) | round(0) }} W"
+    secondary: Klima | Trenutno
+    icon: mdi:air-conditioner
+    icon_color: "{{ 'orange' if states(entity) | float(0) > 10 else 'blue' }}"
+    tap_action:
+      action: more-info
+    card_mod:
+      style: |
+        ha-card {
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.2) !important;
+          height: 66px !important;
+        }
+        :host { 
+          --mush-title-font-size: 16px !important; 
+          --mush-title-font-weight: 800 !important; 
+          --mush-subtitle-font-size: 11px !important;
+        }
+  - type: custom:mushroom-template-card
+    entity: vas.senzor
+    primary: "{{ states(entity) | round(1) }} kWh"
+    secondary: |-
+      Danas | {{ relative_time(states[entity].last_changed) if
+      states[entity] else 'sad' }}
+    icon: mdi:calendar-today
+    icon_color: green
+    tap_action:
+      action: more-info
+    card_mod:
+      style: |
+        ha-card {
+          background: transparent !important;
+          border: 1px solid rgba(255, 255, 255, 0.2) !important;
+          height: 66px !important;
+        }
+        :host { 
+          --mush-title-font-size: 16px !important; 
+          --mush-title-font-weight: 800 !important;
+          --mush-subtitle-font-size: 10px !important;
+        }
